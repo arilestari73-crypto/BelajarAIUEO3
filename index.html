@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Petualangan Huruf Vokal A I U E O - PAUD</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Kanvas Confetti untuk Animasi Penghargaan -->
+  <canvas id="confetti-canvas" aria-hidden="true"></canvas>
+
+  <!-- Dekorasi Latar Belakang Kartun -->
+  <div class="sky-bg" aria-hidden="true">
+    <span class="deco cloud-a">☁️</span>
+    <span class="deco cloud-b">☁️</span>
+    <span class="deco sun-spin">☀️</span>
+    <span class="deco rainbow-arc">🌈</span>
+  </div>
+
+  <!-- Bilah Navigasi Atas -->
+  <header class="navbar">
+    <button id="btn-nav-home" class="nav-circle btn-pastel-yellow" title="Beranda" aria-label="Beranda">🏠</button>
+    <div class="nav-title">Petualangan Huruf Vokal</div>
+    <div class="nav-right">
+      <div class="star-counter" title="Total Bintang Terkumpul">
+        ⭐ <span id="total-stars-badge">0</span>
+      </div>
+      <button id="btn-music-toggle" class="nav-circle btn-pastel-pink" title="Musik Latar" aria-label="Musik Latar">🎵</button>
+      <button id="btn-voice-toggle" class="nav-circle btn-pastel-blue" title="Suara Narasi" aria-label="Suara Narasi">🔊</button>
+    </div>
+  </header>
+
+  <main class="main-wrapper">
+
+    <!-- A. HALAMAN PEMBUKA -->
+    <section id="sec-welcome" class="page-section active">
+      <div class="hero-card">
+        <div class="hero-illustration" aria-hidden="true">
+          <span class="char-bounce d1">👧🏻</span>
+          <span class="char-bounce d2">🦊</span>
+          <span class="char-bounce d3">👦🏽</span>
+          <span class="char-bounce d4">🐰</span>
+        </div>
+
+        <h1 class="hero-title">PETUALANGAN HURUF VOKAL<br><span class="vowel-strip">A • I • U • E • O</span></h1>
+        
+        <!-- Identitas Guru dan Kelas -->
+        <div class="teacher-badge-box" id="teacher-info-display">
+          <span>👩‍🏫 Guru: <strong id="lbl-teacher-name">Ibu Sari, S.Pd.</strong></span>
+          <span>🏫 Kelas: <strong id="lbl-class-name">TK A / Kelompok Bermain</strong></span>
+        </div>
+
+        <div class="student-form">
+          <label for="inp-student-code">Nama / Kode Anak Hebat:</label>
+          <input type="text" id="inp-student-code" placeholder="Contoh: Raka atau Anak-01" maxlength="30" autocomplete="off" />
+        </div>
+
+        <button id="btn-start-adventure" class="btn-cta pulse-anim">
+          🚀 MULAI BELAJAR
+        </button>
+      </div>
+    </section>
+
+    <!-- DASHBOARD MENU UTAMA -->
+    <section id="sec-dashboard" class="page-section">
+      <div class="welcome-banner">
+        <h2>Halo, <span id="lbl-active-student">Anak Hebat</span>! 👋</h2>
+        <p>Pilih petualangan belajarmu hari ini!</p>
+      </div>
+
+      <div class="dashboard-grid">
+        <button class="dash-card bg-a" onclick="openSection('sec-learn')">
+          <span class="dash-icon">🔤</span>
+          <h3>Mengenal Huruf Vokal</h3>
+          <p>Sentuh huruf A, I, U, E, O dan lihat contoh bendanya</p>
+        </button>
+
+        <button class="dash-card bg-i" onclick="openSection('sec-games')">
+          <span class="dash-icon">🎮</span>
+          <h3>Bermain & Belajar</h3>
+          <p>5 permainan seru melatih huruf dan gambar</p>
+        </button>
+
+        <button class="dash-card bg-u" onclick="openSection('sec-eval')">
+          <span class="dash-icon">📝</span>
+          <h3>Evaluasi (10 Soal)</h3>
+          <p>Uji kemampuanmu dan kumpulkan bintang</p>
+        </button>
+
+        <button class="dash-card bg-e" onclick="openSection('sec-reward')">
+          <span class="dash-icon">🏅</span>
+          <h3>Lencana & Reward</h3>
+          <p>Lihat koleksi bintang dan lencana anak hebat</p>
+        </button>
+
+        <button class="dash-card bg-o span-2" onclick="openSection('sec-report')">
+          <span class="dash-icon">📊</span>
+          <h3>Laporan Hasil Belajar (Area Guru)</h3>
+          <p>Catatan perkembangan & sinkronisasi Google Spreadsheet</p>
+        </button>
+      </div>
+    </section>
+
+    <!-- B. MENU MENGENAL HURUF VOKAL -->
+    <section id="sec-learn" class="page-section">
+      <div class="sub-header">
+        <button class="btn-back" onclick="openSection('sec-dashboard')">⬅️ Kembali</button>
+        <h2>Mengenal Huruf Vokal</h2>
+        <button class="btn-audio-help" onclick="speakVowelIntro()">🔊 Dengarkan</button>
+      </div>
+
+      <p class="guide-banner">Sentuh salah satu huruf besar di bawah ini!</p>
+
+      <div class="vowel-tabs">
+        <button class="v-tab color-a active" data-v="A" onclick="showVowelDetail('A')">A</button>
+        <button class="v-tab color-i" data-v="I" onclick="showVowelDetail('I')">I</button>
+        <button class="v-tab color-u" data-v="U" onclick="showVowelDetail('U')">U</button>
+        <button class="v-tab color-e" data-v="E" onclick="showVowelDetail('E')">E</button>
+        <button class="v-tab color-o" data-v="O" onclick="showVowelDetail('O')">O</button>
+      </div>
+
+      <div class="vowel-stage">
+        <div class="giant-letter-card" id="giant-vowel-card" onclick="speakVowelIntro()">
+          <span id="giant-vowel-char">A</span>
+          <small>Ketuk untuk bunyi huruf</small>
+        </div>
+
+        <div class="object-cards-row" id="vowel-objects-container">
+          <!-- Diisi otomatis oleh script.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- C. MENU BERMAIN DAN BELAJAR (5 PERMAINAN INTERAKTIF) -->
+    <section id="sec-games" class="page-section">
+      <div class="sub-header">
+        <button class="btn-back" onclick="openSection('sec-dashboard')">⬅️ Kembali</button>
+        <h2>Bermain & Belajar</h2>
+        <span class="badge-pill">5 Permainan</span>
+      </div>
+
+      <!-- Pilihan 5 Mode Permainan -->
+      <div class="game-selector-bar">
+        <button class="g-mode-btn active" data-mode="1" onclick="switchGameMode(1)">1. Cocokkan</button>
+        <button class="g-mode-btn" data-mode="2" onclick="switchGameMode(2)">2. Pilih Gambar</button>
+        <button class="g-mode-btn" data-mode="3" onclick="switchGameMode(3)">3. Tebak Suara</button>
+        <button class="g-mode-btn" data-mode="4" onclick="switchGameMode(4)">4. Kelompokkan</button>
+        <button class="g-mode-btn" data-mode="5" onclick="switchGameMode(5)">5. Seret & Pasang</button>
+      </div>
+
+      <!-- Area Kanvas Permainan -->
+      <div class="game-workspace">
+        <div class="feedback-strip" id="game-feedback">Ayo mulai bermain! Pilih jawaban yang tepat.</div>
+
+        <!-- Mode 1: Mencocokkan Huruf dengan Gambar Benda -->
+        <div id="game-mode-1" class="game-panel">
+          <p class="task-prompt" id="m1-prompt">Huruf awal gambar ini adalah...</p>
+          <div class="visual-box" onclick="speakCurrentGamePrompt()">
+            <span class="emoji-xl" id="m1-emoji">🍎</span>
+            <span class="word-caption" id="m1-word">APEL</span>
+          </div>
+          <div class="btn-group-5" id="m1-options"></div>
+          <button id="m1-next" class="btn-next hidden" onclick="setupMode1()">Soal Berikutnya ➡️</button>
+        </div>
+
+        <!-- Mode 2: Memilih Gambar Benda Sesuai Huruf Awal -->
+        <div id="game-mode-2" class="game-panel hidden">
+          <p class="task-prompt">Pilih gambar yang berawalan huruf <strong id="m2-target-letter" class="highlight-v">A</strong>!</p>
+          <div class="image-choice-grid" id="m2-choices"></div>
+          <button id="m2-next" class="btn-next hidden" onclick="setupMode2()">Soal Berikutnya ➡️</button>
+        </div>
+
+        <!-- Mode 3: Menebak Huruf Berdasarkan Suara -->
+        <div id="game-mode-3" class="game-panel hidden">
+          <p class="task-prompt">Dengarkan suara hurufnya, lalu ketuk huruf yang benar!</p>
+          <button class="btn-sound-big" onclick="playMode3Voice()">🔊 Putar Suara Huruf</button>
+          <div class="btn-group-5" id="m3-options"></div>
+          <button id="m3-next" class="btn-next hidden" onclick="setupMode3()">Suara Berikutnya ➡️</button>
+        </div>
+
+        <!-- Mode 4: Mengelompokkan Gambar Berdasarkan Huruf Vokal -->
+        <div id="game-mode-4" class="game-panel hidden">
+          <p class="task-prompt">Masukkan gambar ini ke keranjang huruf yang tepat!</p>
+          <div class="visual-box" id="m4-item-box">
+            <span class="emoji-xl" id="m4-emoji">🐟</span>
+            <span class="word-caption" id="m4-word">IKAN</span>
+          </div>
+          <div class="baskets-row" id="m4-baskets">
+            <!-- 5 Keranjang A, I, U, E, O -->
+          </div>
+          <button id="m4-next" class="btn-next hidden" onclick="setupMode4()">Gambar Berikutnya ➡️</button>
+        </div>
+
+        <!-- Mode 5: Drag and Drop (Seret Huruf ke Gambar) -->
+        <div id="game-mode-5" class="game-panel hidden">
+          <p class="task-prompt">Seret (atau ketuk) huruf di atas ke kotak gambar yang cocok!</p>
+          <div class="drag-letters-row" id="m5-draggables"></div>
+          <div class="drop-targets-row" id="m5-dropzones"></div>
+          <button id="m5-next" class="btn-next hidden" onclick="setupMode5()">Main Lagi 🔄</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- D. MENU EVALUASI (10 SOAL PILIHAN GAMBAR) -->
+    <section id="sec-eval" class="page-section">
+      <div class="sub-header">
+        <button class="btn-back" onclick="openSection('sec-dashboard')">⬅️ Kembali</button>
+        <h2>Evaluasi Bintang</h2>
+        <span class="badge-pill" id="eval-counter">Soal 1 / 10</span>
+      </div>
+
+      <!-- Kontainer Soal Evaluasi -->
+      <div id="eval-stage" class="game-workspace">
+        <div class="eval-letter-banner">
+          <span>Pilih gambar yang berawalan huruf:</span>
+          <div class="eval-big-v" id="eval-target-v" onclick="speakEvalPrompt()">A</div>
+        </div>
+        <div class="feedback-strip" id="eval-feedback">Ketuk salah satu gambar di bawah ini!</div>
+        <div class="image-choice-grid" id="eval-choices"></div>
+      </div>
+
+      <!-- Layar Hasil Akhir Evaluasi -->
+      <div id="eval-summary" class="result-panel hidden">
+        <div class="result-stars" id="eval-star-rating">⭐⭐⭐⭐⭐</div>
+        <h2 id="eval-result-title">Luar Biasa, Anak Hebat!</h2>
+        <p id="eval-result-msg">Kamu berhasil menyelesaikan semua soal!</p>
+
+        <div class="stats-row">
+          <div class="stat-pill correct">Benar: <strong id="eval-res-correct">0</strong> / 10</div>
+          <div class="stat-pill score">Nilai: <strong id="eval-res-score">0</strong></div>
+        </div>
+
+        <div class="sync-notice" id="eval-sync-msg">Menyiapkan laporan hasil belajar...</div>
+
+        <div class="action-buttons">
+          <button class="btn-cta" onclick="startEval()">🔄 Ulangi Permainan</button>
+          <button class="btn-secondary" onclick="openSection('sec-reward')">🏅 Lihat Lencana</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- E. MENU REWARD (BINTANG & LENCANA) -->
+    <section id="sec-reward" class="page-section">
+      <div class="sub-header">
+        <button class="btn-back" onclick="openSection('sec-dashboard')">⬅️ Kembali</button>
+        <h2>Papan Penghargaan</h2>
+        <button class="btn-audio-help" onclick="triggerConfetti()">🎉 Rayakan</button>
+      </div>
+
+      <div class="reward-hero">
+        <div class="big-star-display">⭐ <span id="reward-star-count">0</span> Bintang</div>
+        <p class="motivation-quote">"Setiap usaha belajar membuatmu semakin pintar dan hebat!"</p>
+      </div>
+
+      <div class="badges-grid">
+        <div class="badge-card" id="badge-explorer">
+          <span class="badge-icon">🧭</span>
+          <h4>Penjelajah Vokal</h4>
+          <p>Mengenal 5 huruf vokal A, I, U, E, O</p>
+          <span class="badge-status">Terkunci</span>
+        </div>
+
+        <div class="badge-card" id="badge-player">
+          <span class="badge-icon">🎯</span>
+          <h4>Juara Bermain</h4>
+          <p>Mengumpulkan minimal 5 bintang permainan</p>
+          <span class="badge-status">Terkunci</span>
+        </div>
+
+        <div class="badge-card" id="badge-star">
+          <span class="badge-icon">👑</span>
+          <h4>Lencana Anak Hebat</h4>
+          <p>Menyelesaikan Evaluasi dengan nilai ≥ 70</p>
+          <span class="badge-status">Terkunci</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- F. MENU LAPORAN HASIL BELAJAR (INTEGRASI GOOGLE SPREADSHEET) -->
+    <section id="sec-report" class="page-section">
+      <div class="sub-header">
+        <button class="btn-back" onclick="openSection('sec-dashboard')">⬅️ Kembali</button>
+        <h2>Laporan Hasil Belajar</h2>
+        <button class="btn-audio-help" onclick="syncOfflineRecords()">☁️ Sinkronisasi</button>
+      </div>
+
+      <div class="report-card">
+        <div class="connection-bar">
+          <span>Status Koneksi: <strong id="net-status">Memeriksa...</strong></span>
+          <span>Antrean Offline: <strong id="offline-queue-count">0</strong> data</span>
+        </div>
+
+        <form id="teacher-note-form" class="report-form">
+          <div class="form-row">
+            <div class="form-group">
+              <label for="rep-student">Nama / Kode Peserta Didik</label>
+              <input type="text" id="rep-student" required />
+            </div>
+            <div class="form-group">
+              <label for="rep-date">Tanggal Kegiatan</label>
+              <input type="text" id="rep-date" readonly />
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="rep-vowel-skill">Kemampuan Mengenali Huruf Vokal</label>
+              <select id="rep-vowel-skill">
+                <option value="Berkembang Sangat Baik (BSB)">Berkembang Sangat Baik (BSB)</option>
+                <option value="Berkembang Sesuai Harapan (BSH)" selected>Berkembang Sesuai Harapan (BSH)</option>
+                <option value="Mulai Berkembang (MB)">Mulai Berkembang (MB)</option>
+                <option value="Belum Berkembang (BB)">Belum Berkembang (BB)</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="rep-object-skill">Kemampuan Mengenali Benda Berawalan Vokal</label>
+              <select id="rep-object-skill">
+                <option value="Berkembang Sangat Baik (BSB)">Berkembang Sangat Baik (BSB)</option>
+                <option value="Berkembang Sesuai Harapan (BSH)" selected>Berkembang Sesuai Harapan (BSH)</option>
+                <option value="Mulai Berkembang (MB)">Mulai Berkembang (MB)</option>
+                <option value="Belum Berkembang (BB)">Belum Berkembang (BB)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="rep-correct-count">Jumlah Jawaban Benar (Evaluasi)</label>
+              <input type="number" id="rep-correct-count" min="0" max="10" value="0" />
+            </div>
+            <div class="form-group">
+              <label for="rep-notes">Catatan Perkembangan Peserta Didik</label>
+              <input type="text" id="rep-notes" placeholder="Contoh: Anak antusias menyebutkan benda berawalan A dan I" />
+            </div>
+          </div>
+
+          <button type="submit" class="btn-cta full-btn">💾 Simpan & Kirim ke Google Spreadsheet</button>
+        </form>
+
+        <h3 class="history-title">Riwayat Tersimpan di Perangkat</h3>
+        <div class="table-responsive">
+          <table class="report-table">
+            <thead>
+              <tr>
+                <th>Nama/Kode</th>
+                <th>Tanggal</th>
+                <th>Benar</th>
+                <th>Huruf Vokal</th>
+                <th>Status Kirim</th>
+              </tr>
+            </thead>
+            <tbody id="report-history-body">
+              <tr><td colspan="5">Belum ada data evaluasi.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Pop-up Apresiasi Bintang -->
+  <div id="star-toast" class="star-toast hidden" aria-hidden="true">
+    ⭐ Hebat! Jawabanmu Benar! ⭐
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
